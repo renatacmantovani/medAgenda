@@ -1,0 +1,89 @@
+{
+  "projeto": "MedAgenda · Testes de Software 2026.2",
+  "rodada": {
+    "inicio": "14/12/2026, 21:09:27",
+    "fim": "14/12/2026, 21:09:29",
+    "executor": "Felipe Renan (execução automatizada via script)",
+    "maquina": "AMD Ryzen 7 7735HS, 20 GB RAM, Windows 11 Home; Docker Engine 29.1.3; Node.js 24.12",
+    "api": "http://localhost:3000/api",
+    "seed": "Seed: 3 médicos, 10 pacientes, 197 consultas",
+    "saude": 200,
+    "node": "v24.12.0"
+  },
+  "resumo": {
+    "Falhou": 1
+  },
+  "casos": [
+    {
+      "id": "CT-057",
+      "requisito": "RNF06",
+      "titulo": "Requisições simultâneas (duplo clique) não duplicam consulta",
+      "tecnica": "Partição de equivalência",
+      "esperado": "Apenas uma consulta criada (201) e a segunda recusada por conflito (409).",
+      "inicio": "14/12/2026, 21:09:29",
+      "chamadas": [
+        {
+          "hora": "14/12/2026, 21:09:29",
+          "metodo": "POST",
+          "rota": "/pacientes",
+          "perfil": "SECRETARIA (joana.lima)",
+          "entrada": {
+            "nome": "Paciente Teste mxny2f831730",
+            "cpf": "028.977.494-23",
+            "dataNascimento": "1990-05-10",
+            "telefone": "(83) 99999-0000"
+          },
+          "status": 201,
+          "tempo_ms": 8,
+          "resposta": "{\"nome\":\"Paciente Teste mxny2f831730\",\"cpf\":\"028.977.494-23\",\"dataNascimento\":\"1990-05-10T00:00:00.000Z\",\"sexo\":\"OUTRO\",\"telefone\":\"(83) 99999-0000\",\"email\":\"\",\"convenio\":\"Particular\",\"carteirinha\":\"\",\"alergias\":\"\",\"observacoes\":\"\",\"_id\":\"6b208539a24c36c036f9188c\",\"createdAt\":\"2026-12-15T00:09:29.239Z\",\"updatedAt\":\"2026-12-15T00:09:29.239Z\",\"__v\":0}"
+        },
+        {
+          "hora": "14/12/2026, 21:09:29",
+          "metodo": "POST",
+          "rota": "/consultas",
+          "perfil": "SECRETARIA (joana.lima)",
+          "entrada": {
+            "pacienteId": "6b208539a24c36c036f9188c",
+            "medicoId": "6b208538587b582385b6bce3",
+            "inicio": "2027-03-02T17:30:00.000Z"
+          },
+          "status": 201,
+          "tempo_ms": 25,
+          "resposta": "{\"_id\":\"6b208539a24c36c036f91895\",\"paciente\":{\"_id\":\"6b208539a24c36c036f9188c\",\"nome\":\"Paciente Teste mxny2f831730\",\"cpf\":\"028.977.494-23\",\"dataNascimento\":\"1990-05-10T00:00:00.000Z\",\"telefone\":\"(83) 99999-0000\",\"convenio\":\"Particular\",\"alergias\":\"\"},\"medico\":{\"_id\":\"6b208538587b582385b6bce3\",\"nome\":\"Dra. Helena Costa\",\"crm\":\"CRM/PB 10234\",\"especialidade\":\"Clínica Geral\"},\"inicio\":\"2027-03-02T17:30:00.000Z\",\"fim\":\"2027-03-02T18:00:00.000Z\",\"tipo\":\"PRIMEIRA\",\"status\":\"AGENDADA\",\"motivo\":\"\",\"valor\":200,\"convenio\":\"Particular\",\"criadaPor\":\"6b208538587b582385b6bce9\",\"motivoCancelamento\":\"\",\"prontu…"
+        },
+        {
+          "hora": "14/12/2026, 21:09:29",
+          "metodo": "POST",
+          "rota": "/consultas",
+          "perfil": "SECRETARIA (joana.lima)",
+          "entrada": {
+            "pacienteId": "6b208539a24c36c036f9188c",
+            "medicoId": "6b208538587b582385b6bce3",
+            "inicio": "2027-03-02T17:30:00.000Z"
+          },
+          "status": 201,
+          "tempo_ms": 25,
+          "resposta": "{\"_id\":\"6b208539a24c36c036f91899\",\"paciente\":{\"_id\":\"6b208539a24c36c036f9188c\",\"nome\":\"Paciente Teste mxny2f831730\",\"cpf\":\"028.977.494-23\",\"dataNascimento\":\"1990-05-10T00:00:00.000Z\",\"telefone\":\"(83) 99999-0000\",\"convenio\":\"Particular\",\"alergias\":\"\"},\"medico\":{\"_id\":\"6b208538587b582385b6bce3\",\"nome\":\"Dra. Helena Costa\",\"crm\":\"CRM/PB 10234\",\"especialidade\":\"Clínica Geral\"},\"inicio\":\"2027-03-02T17:30:00.000Z\",\"fim\":\"2027-03-02T18:00:00.000Z\",\"tipo\":\"PRIMEIRA\",\"status\":\"AGENDADA\",\"motivo\":\"\",\"valor\":200,\"convenio\":\"Particular\",\"criadaPor\":\"6b208538587b582385b6bce9\",\"motivoCancelamento\":\"\",\"prontu…"
+        },
+        {
+          "hora": "14/12/2026, 21:09:29",
+          "metodo": "GET",
+          "rota": "/consultas?medicoId=6b208538587b582385b6bce3&data=2027-03-02",
+          "perfil": "SECRETARIA (joana.lima)",
+          "status": 200,
+          "tempo_ms": 8,
+          "resposta": "[{\"_id\":\"6b208539a24c36c036f91895\",\"paciente\":{\"_id\":\"6b208539a24c36c036f9188c\",\"nome\":\"Paciente Teste mxny2f831730\",\"cpf\":\"028.977.494-23\",\"dataNascimento\":\"1990-05-10T00:00:00.000Z\",\"telefone\":\"(83) 99999-0000\",\"convenio\":\"Particular\",\"alergias\":\"\"},\"medico\":{\"_id\":\"6b208538587b582385b6bce3\",\"nome\":\"Dra. Helena Costa\",\"crm\":\"CRM/PB 10234\",\"especialidade\":\"Clínica Geral\"},\"inicio\":\"2027-03-02T17:30:00.000Z\",\"fim\":\"2027-03-02T18:00:00.000Z\",\"tipo\":\"PRIMEIRA\",\"status\":\"AGENDADA\",\"motivo\":\"\",\"valor\":200,\"convenio\":\"Particular\",\"criadaPor\":\"6b208538587b582385b6bce9\",\"motivoCancelamento\":\"\",\"lembr…"
+        }
+      ],
+      "verificacoes": [
+        {
+          "ok": false,
+          "detalhe": "201/201, 2 gravada(s)"
+        }
+      ],
+      "fim": "14/12/2026, 21:09:29",
+      "situacao": "Falhou",
+      "obtido": "Duas requisições simultâneas para 02/03/2027 às 14:30: 201 e 201; 2 consulta(s) gravada(s) nesse horário."
+    }
+  ]
+}
