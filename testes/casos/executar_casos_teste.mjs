@@ -600,7 +600,7 @@ async function realizadasAna() {
 }
 const salvarPdf = (nome, r) => { if (r.bytes) writeFileSync(join(PASTA_PDF, nome), r.bytes); return `testes/casos/evidencias/pdfs/${nome}`; };
 function textoPdf(arquivo) {
-  try { return execFileSync(PYTHON, ["-c", "import sys,pypdf;print('\\n'.join(p.extract_text() or '' for p in pypdf.PdfReader(sys.argv[1]).pages))", arquivo], { encoding: "utf8" }); }
+  try { return execFileSync(PYTHON, ["-c", "import sys,pypdf;print('\\n'.join(p.extract_text() or '' for p in pypdf.PdfReader(sys.argv[1]).pages))", arquivo], { encoding: "utf8", env: { ...process.env, PYTHONIOENCODING: "utf-8" } }); }
   catch (e) { return ""; }
 }
 
