@@ -72,9 +72,20 @@ medAgenda/
 ├── web/                  Interface (React + Nginx), sem alterações
 ├── docker-compose.yml    Sobe API, interface e MongoDB
 ├── testes/
+│   ├── casos/            Execução dos casos de teste pela API (Partes A e B)
 │   └── jmeter/           Testes de carga e de stress (Parte D)
 └── README.md             Este arquivo
 ```
+
+A pasta `testes/casos/` contém:
+
+| Item | Descrição |
+|---|---|
+| `executar_casos_teste.mjs` | Script em Node.js (sem dependências) que roda o seed e executa os casos de teste pela API |
+| `evidencias_casos_teste.json` | Cada chamada feita, com horário, perfil, entrada, status HTTP e resposta, e o resultado de cada caso |
+| `verificar_interface.cjs` | Verificação da interface com Playwright (CT-058 e CT-059); prints e log em `evidencias/ui/` |
+| `evidencias/pdfs/` | PDFs baixados durante a execução (comprovante, receita, atestado e relatórios) |
+| `evidencias/ct057_repeticao_*.json` | Cinco repetições do CT-057 (duplo clique), que depende de concorrência |
 
 A pasta `testes/jmeter/` contém:
 
@@ -85,6 +96,8 @@ A pasta `testes/jmeter/` contém:
 | `usuarios.csv` | 8 contas fictícias usadas pelos usuários virtuais |
 | `resultados/` | Arquivos `.jtl` com todas as amostras |
 | `relatorios/carga/`, `relatorios/stress/` | Relatórios HTML gerados pelo JMeter (abrir `index.html`) |
+| `resultados/rodada2-14-12/`, `relatorios/stress-rodada2-14-12/` | Segunda execução do stress, com o consumo dos contêineres medido pelo `docker stats` |
+| `evidencias/` | Gráfico do `docker stats` durante o stress |
 
 ## 4. O que foi entregue
 
@@ -109,8 +122,20 @@ O trabalho segue as quatro partes pedidas pelo professor. O detalhamento complet
 ### Abordagem e limites
 
 - Testes de caixa-preta, com base na especificação (RF01 a RF15, RN01 a RN19, RNF01 a RNF07 e matriz de permissões).
-- **O código da aplicação não foi alterado.** Os casos reprovados foram confirmados por teste estático (leitura do código) e geraram relatórios de defeito, conforme a especificação.
+- **O código da aplicação não foi alterado.** Os casos reprovados foram identificados por teste estático (leitura do código) e confirmados depois por execução, em 14/12/2026, pelo script de `testes/casos/` (seção do documento 2.2.5). Cada um gerou um relatório de defeito, conforme a especificação.
 - Fora do escopo: correção de defeitos, assistente com IA externa, Safari, Edge e celulares físicos, e ambiente de produção.
+
+### Executar os casos pela API
+
+Com o sistema no ar e Node.js 18 ou mais novo, na raiz deste repositório:
+
+```bash
+node testes/casos/executar_casos_teste.mjs --compose <pasta do docker-compose.yml>
+```
+
+O script roda o seed, executa os casos e grava `testes/casos/evidencias_casos_teste.json`. A leitura do texto dos PDFs usa Python com `pypdf` (`python -m pip install pypdf`). As datas são calculadas na hora da execução. O CT-026 e o CT-027 só rodam em horário de atendimento dos médicos e ficam como "não executado" fora dele. O CT-058 e o CT-059 (interface) são verificados por `verificar_interface.cjs` (`node testes/casos/verificar_interface.cjs <pasta de saída>`, requer `npm i playwright`) e o CT-060 é o do JMeter.
+
+Execução de 14/12/2026, às 21h09: 41 casos passaram, 29 falharam e 3 não foram executados. Dos 29 casos reprovados na Entrega, 28 se confirmaram (27 pelo script e o CT-058 pela verificação da interface); só o CT-026 depende do horário de atendimento e não foi executado. Os casos CT-101 a CT-115 são complementares, criados a partir da leitura da especificação.
 
 ## 5. Testes de desempenho com o JMeter (Parte D)
 
@@ -129,6 +154,8 @@ jmeter.bat -n -t carga.jmx -l resultados\carga.jtl -e -o relatorios\carga -Jjmet
 jmeter.bat -n -t stress.jmx -l resultados\stress.jtl -e -o relatorios\stress -Jjmeter.reportgenerator.overall_granularity=10000
 ```
 
+No Windows, escreva a propriedade entre aspas (`"-Jjmeter.reportgenerator.overall_granularity=10000"`): sem as aspas, o `jmeter.bat` corta o argumento no sinal de `=` e o relatório sai com granularidade de 1 minuto. Para refazer só o relatório a partir de um `.jtl` existente, use `jmeter.bat -g resultados\stress.jtl -o relatorios\stress "-Jjmeter.reportgenerator.overall_granularity=10000"`.
+
 No Linux ou macOS, use `jmeter` no lugar de `jmeter.bat` e `/` nos caminhos. No Windows deste trabalho não foi usada a opção `-f`, porque o JMeter não conseguiu apagar o arquivo de resultados existente.
 
 ### Resultados (execução de 13/12/2026, notebook Intel Core i5-1135G7, 8 GB de RAM, Windows 11)
@@ -140,6 +167,21 @@ No Linux ou macOS, use `jmeter` no lugar de `jmeter.bat` e `/` nos caminhos. No 
 | Ruptura | Pelo critério do plano, não foi atingida (erro máximo de 0,41%); só o login passou de 5 s, a partir de 400 usuários |
 | Recuperação | Com 50 usuários, o p95 voltou para 13 e 10 ms, sem erros |
 | Gargalo (hipótese) | Login: verificação de senha com bcryptjs em um único processo Node.js |
+
+### Segunda execução do stress (14/12/2026, notebook Ryzen 7 7735HS, 20 GB de RAM, Windows 11)
+
+O mesmo `stress.jmx`, sem alterações, com o consumo dos contêineres coletado pelo `docker stats` a cada 2 segundos (`resultados/rodada2-14-12/docker_stats.csv`).
+
+| Item | Resultado |
+|---|---|
+| Total | 101.760 requisições e 797 falhas (0,78%) |
+| Rotas 05 e 06 (RNF03) | p95 abaixo de 800 ms até 600 usuários; em 800 usuários, p95 de 3,2 s e 2,9% de erros |
+| Login | p95 de 9 s com 400 usuários, 24 s com 600 e 30 s com 800 (11,6% de erros) |
+| CPU da API | Chega a cerca de 110% a 115% (um processo Node.js) a partir de 400 usuários e fica nesse valor até o fim do degrau de 800 |
+| Memória | No máximo 273 MiB na API e 271 MiB no MongoDB |
+| Recuperação | Com 50 usuários, p95 de 11 ms nas rotas 05 e 06 e nenhum erro |
+
+Nesta máquina o p95 geral do degrau de 800 usuários passou de 5 s, o que atinge o critério de ruptura do plano; na execução de 13/12 ele não foi atingido. Os números dependem da máquina.
 
 Os números dependem da máquina. A análise completa, a tabela por degrau e os gráficos estão no capítulo 3 do documento.
 

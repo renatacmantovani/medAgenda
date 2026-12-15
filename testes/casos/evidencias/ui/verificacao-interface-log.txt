@@ -1,0 +1,30 @@
+21:15:37 CT-058: acessibilidade WCAG 2.1 AA (verificação automatizada de nomes acessíveis e contraste), Chrome via Playwright, 1280x800
+21:15:37 [Login] controles: 3; sem nome acessível: 0; img sem alt: 0; lang="pt-BR"; rolagem horizontal da página: false
+21:15:37 [Login] textos abaixo do contraste mínimo WCAG AA: 2
+21:15:37    - "✚" 2.74:1 (mín. 4.5:1), 20px, rgb(255, 255, 255) sobre rgb(60,174,150) (medido na tela)
+21:15:37    - "Rua das Acácias, 120 · Centro · Campina " 2.93:1 (mín. 4.5:1), 13.3333px, rgb(159, 194, 203) sobre rgb(20,115,128) (medido na tela)
+21:15:38 [Login] teclado: Tab percorre email -> senha -> BUTTON 'Entrar'
+21:15:40 Perfil: paciente (ana.souza)
+21:15:41 [Agendar consulta] controles: 13; sem nome acessível: 1; img sem alt: 0; lang="pt-BR"; rolagem horizontal da página: false
+21:15:41    - <button type=submit> 14 :: <button class="sino"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
+21:15:41 [Agendar consulta] textos abaixo do contraste mínimo WCAG AA: 1
+21:15:41    - "✚" 2.53:1 (mín. 4.5:1), 20px, rgb(255, 255, 255) sobre rgb(63,181,154)
+21:15:42 [Notificações] controles: 24; sem nome acessível: 1; img sem alt: 0; lang="pt-BR"; rolagem horizontal da página: false
+21:15:42    - <button type=submit> 14 :: <button class="sino"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
+21:15:43 [Notificações] textos abaixo do contraste mínimo WCAG AA: 1
+21:15:43    - "✚" 2.53:1 (mín. 4.5:1), 20px, rgb(255, 255, 255) sobre rgb(63,181,154)
+21:15:45 [Assistente] controles: 16; sem nome acessível: 2; img sem alt: 0; lang="pt-BR"; rolagem horizontal da página: false
+21:15:45    - <button type=submit> 14 :: <button class="sino"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
+21:15:45    - <input type=text> (só placeholder) Escreva sua pergunta… :: <input placeholder="Escreva sua pergunta…" maxlength="600" value="">
+21:15:45 [Assistente] textos abaixo do contraste mínimo WCAG AA: 1
+21:15:45    - "✚" 2.53:1 (mín. 4.5:1), 20px, rgb(255, 255, 255) sobre rgb(63,181,154)
+21:15:45 CT-059: ajuste de tela em 1280 px e 390 px
+21:15:46 [1280px] Início: largura da página 1280px para janela de 1280px -> sem rolagem horizontal; botão de menu visível: false
+21:15:47 [1280px] Agendar consulta: largura da página 1280px para janela de 1280px -> sem rolagem horizontal; botão de menu visível: false
+21:15:48 [1280px] Notificações: largura da página 1280px para janela de 1280px -> sem rolagem horizontal; botão de menu visível: false
+21:15:50 [1280px] Assistente: largura da página 1280px para janela de 1280px -> sem rolagem horizontal; botão de menu visível: false
+21:15:51 [390px] Início: largura da página 390px para janela de 390px -> sem rolagem horizontal; botão de menu visível: true
+21:15:52 [390px] Agendar consulta: largura da página 390px para janela de 390px -> sem rolagem horizontal; botão de menu visível: true
+21:15:53 [390px] Notificações: largura da página 390px para janela de 390px -> sem rolagem horizontal; botão de menu visível: true
+21:15:55 [390px] Assistente: largura da página 390px para janela de 390px -> sem rolagem horizontal; botão de menu visível: true
+21:15:55 [390px] Login: largura 390px
