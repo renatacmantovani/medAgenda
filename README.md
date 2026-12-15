@@ -83,6 +83,7 @@ A pasta `testes/casos/` contém:
 |---|---|
 | `executar_casos_teste.mjs` | Script em Node.js (sem dependências) que roda o seed e executa os casos de teste pela API |
 | `evidencias_casos_teste.json` | Cada chamada feita, com horário, perfil, entrada, status HTTP e resposta, e o resultado de cada caso |
+| `verificar_interface.cjs` | Verificação da interface com Playwright (CT-058 e CT-059); prints e log em `evidencias/ui/` |
 | `evidencias/pdfs/` | PDFs baixados durante a execução (comprovante, receita, atestado e relatórios) |
 | `evidencias/ct057_repeticao_*.json` | Cinco repetições do CT-057 (duplo clique), que depende de concorrência |
 
@@ -132,9 +133,9 @@ Com o sistema no ar e Node.js 18 ou mais novo, na raiz deste repositório:
 node testes/casos/executar_casos_teste.mjs --compose <pasta do docker-compose.yml>
 ```
 
-O script roda o seed, executa os casos e grava `testes/casos/evidencias_casos_teste.json`. A leitura do texto dos PDFs usa Python com `pypdf` (`python -m pip install pypdf`). As datas são calculadas na hora da execução. O CT-026 e o CT-027 só rodam em horário de atendimento dos médicos e ficam como "não executado" fora dele. Os casos CT-058 e CT-059 (interface) e CT-060 (JMeter) não fazem parte do script.
+O script roda o seed, executa os casos e grava `testes/casos/evidencias_casos_teste.json`. A leitura do texto dos PDFs usa Python com `pypdf` (`python -m pip install pypdf`). As datas são calculadas na hora da execução. O CT-026 e o CT-027 só rodam em horário de atendimento dos médicos e ficam como "não executado" fora dele. O CT-058 e o CT-059 (interface) são verificados por `verificar_interface.cjs` (`node testes/casos/verificar_interface.cjs <pasta de saída>`, requer `npm i playwright`) e o CT-060 é o do JMeter.
 
-Execução de 14/12/2026, às 21h09: 41 casos passaram, 29 falharam e 3 não foram executados. Dos 29 casos reprovados na Entrega, 27 se confirmaram; os outros dois são o CT-026 (horário) e o CT-058 (interface). Os casos CT-101 a CT-115 são complementares, criados a partir da leitura da especificação.
+Execução de 14/12/2026, às 21h09: 41 casos passaram, 29 falharam e 3 não foram executados. Dos 29 casos reprovados na Entrega, 28 se confirmaram (27 pelo script e o CT-058 pela verificação da interface); só o CT-026 depende do horário de atendimento e não foi executado. Os casos CT-101 a CT-115 são complementares, criados a partir da leitura da especificação.
 
 ## 5. Testes de desempenho com o JMeter (Parte D)
 
